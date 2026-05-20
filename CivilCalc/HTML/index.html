@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivilCalc</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header>
+    <h1>CivilCalc</h1>
+    <p>Calculadora de metrados y materiales para Ingeniería Civil</p>
+</header>
+
+<div class="container">
+    <div class="grid">
+    
+        <!-- CALCULADORA -->
+        <div class="card">
+            <h2>Calculadora de Elementos Estructurales</h2>
+            
+            <label for="tipoObra">1. Tipo de obra</label>
+            <select id="tipoObra" onchange="actualizarElementos()">
+                <option value="">Seleccione el tipo de obra</option>
+
+
+            
+                <option value="vivienda">Vivienda</option>
+                <option value="edificio">Edificio</option>
+
+
+                <option value="industrial">Industrial</option>
+                <option value="puente">Puente</option>
+                <option value="cisterna">Cisterna</option>
+
+                <option value="muro">Muro de contención</option>
+                <option value="pavimento">Pavimento</option>
+
+                <option value="especial">Especial</option>
+            </select>
+
+            <label for="elemento">2. Elemento estructural</label>
+            
+            <select id="elemento" onchange="mostrarCampos()" disabled>
+                <option value="">Primero seleccione el tipo de obra</option>
+            </select>
+
+            <label for="fc">3. Resistencia del concreto</label>
+            
+            <select id="fc">
+                <option value="175">f'c = 175 kg/cm²</option>
+
+                <option value="210" selected>f'c = 210 kg/cm²</option>
+                <option value="280">f'c = 280 kg/cm²</option>
+            </select>
+
+            <div id="campos" class="hidden">
+                <label id="lblLargo" for="largo">Largo (m)</label>
+                <input type="number" id="largo" step="0.01" min="0">
+
+                <label id="lblAncho" for="ancho">Ancho (m)</label>
+                <input type="number" id="ancho" step="0.01" min="0">
+
+
+                <label id="lblAlto" for="alto">Alto (m)</label>
+
+                <input type="number" id="alto" step="0.01" min="0">
+
+
+                <label for="cantidad">Cantidad</label>
+                <input type="number" id="cantidad" min="1" value="1">
+            </div>
+
+            <button onclick="calcular()">Calcular</button>
+
+
+            <div class="resultado" id="resultado"></div>
+        </div>
+
+        <!-- TABLA DE MATERIALES -->
+        <div class="card">
+            <h2>Tabla de Densidades de Materiales</h2>
+            <table class="tabla-densidades">
+                <thead>
+                    <tr>
+                        <th>Material</th>
+                        <th>kg/m³</th>
+
+                        <th>g/cm³</th>
+                        <th>t/m³</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr><td>Concreto armado</td><td>2400</td><td>2.40</td><td>2.40</td></tr>
+
+                    <tr><td>Concreto simple</td><td>2300</td><td>2.30</td><td>2.30</td></tr>
+
+                    <tr><td>Cemento Portland</td><td>1440</td><td>1.44</td><td>1.44</td></tr>
+
+                    <tr><td>Arena fina seca</td><td>1600</td><td>1.60</td><td>1.60</td></tr>
+
+
+                    <tr><td>Arena gruesa</td><td>1700</td><td>1.70</td><td>1.70</td></tr>
+                    <tr><td>Piedra chancada</td><td>1500</td><td>1.50</td><td>1.50</td></tr>
+                    <tr><td>Grava</td><td>1650</td><td>1.65</td><td>1.65</td></tr>
+
+                    <tr><td>Acero de refuerzo</td><td>7850</td><td>7.85</td><td>7.85</td></tr>
+                    <tr><td>Ladrillo King Kong</td><td>1800</td><td>1.80</td><td>1.80</td></tr>
+
+                    <tr><td>Bloque de concreto</td><td>2000</td><td>2.00</td><td>2.00</td></tr>
+                    <tr><td>Agua</td><td>1000</td><td>1.00</td><td>1.00</td></tr>
+
+                    <tr><td>Suelo compactado</td><td>1800</td><td>1.80</td><td>1.80</td></tr>
+
+                    <tr><td>Arcilla húmeda</td><td>1700</td><td>1.70</td><td>1.70</td></tr>
+
+
+
+                    <tr><td>Asfalto</td><td>2300</td><td>2.30</td><td>2.30</td></tr>
+                    <tr><td>Madera estructural</td><td>600</td><td>0.60</td><td>0.60</td></tr>
+
+                    <tr><td>Yeso</td><td>850</td><td>0.85</td><td>0.85</td></tr>
+                    <tr><td>Vidrio</td><td>2500</td><td>2.50</td><td>2.50</td></tr>
+
+                    <tr><td>Aluminio</td><td>2700</td><td>2.70</td><td>2.70</td></tr>
+
+                    <tr><td>Adobe</td><td>1600</td><td>1.60</td><td>1.60</td></tr>
+                    
+                    <tr><td>Mortero cemento-arena</td><td>2100</td><td>2.10</td><td>2.10</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    CivilCalc Pro © 2026 | Valores referenciales compatibles con el RNE del Perú.
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
